@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rialo Hangman Game</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <div id="user-section" class="user-section" style="text-align:center; margin-top:40px;">
+    <h2>Enter Your Username</h2>
+    <input type="text" id="username" placeholder="Enter your name" maxlength="15"
+           style="padding:8px; border-radius:8px; border:1px solid #ccc;">
+    <button id="submit-username"
+            style="padding:8px 12px; border-radius:8px; background:#222; color:white;">
+      Submit
+    </button>
+  </div>
+
+  <div class="game-area" style="display:none;">
+    <main class="wrap">
+      <div class="card">
+        <h1 class="title">Hangman Word Game for Rialo</h1>
+        <div class="game">
+          <div class="left">
+            <svg id="gallows" viewBox="0 0 200 260" role="img" aria-label="Hangman drawing">
+              
+              <line x1="20" y1="240" x2="180" y2="240" class="g" />
+              <line x1="60" y1="240" x2="60" y2="20" class="g" />
+              <line x1="60" y1="20" x2="140" y2="20" class="g" />
+              <line x1="140" y1="20" x2="140" y2="50" class="g" />
+              
+              <circle id="head" cx="140" cy="70" r="18" class="part" />
+              <rect id="torso" x="136" y="88" width="8" height="45" class="part" rx="3" />
+              <rect id="armR" x="140" y="95" width="30" height="5" class="part" rx="3"
+                    transform="rotate(20 140 95)" />
+              <rect id="armL" x="110" y="105" width="30" height="5" class="part" rx="3"
+                    transform="rotate(-20 110 95)" />
+              <rect id="legR" x="133" y="130" width="6" height="35" class="part" rx="3"
+                    transform="rotate(15 140 130)" />
+              <rect id="legL" x="143" y="130" width="6" height="35" class="part" rx="3"
+                    transform="rotate(-15 134 130)" />
+            </svg>
+            <div class="status" id="status">Wrong: <span id="wrong-count">0</span>/5</div>
+            <button id="restart" class="btn">Restart</button>
+          </div>
+          
+          <div class="right">
+            <div class="word" id="word"></div>
+            <div class="keyboard" id="keyboard" aria-label="Virtual keyboard"></div>
+            <div class="hint" id="hint"></div>
+          </div>
+        </div>
+        <footer class="foot">
+        <span>Built with love for the Rialo community, made by Murfin</span>
+        <img src="images/rialo.png" alt="Rialo Icon" class="footer-img">
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="username-display"
+       style="position:fixed; bottom:15px; right:20px; background:rgba(0,0,0,0.6); color:#fff;
+              padding:8px 14px; border-radius:12px; font-size:14px; font-family:Poppins,sans-serif;">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
